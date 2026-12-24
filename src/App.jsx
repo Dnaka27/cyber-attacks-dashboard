@@ -4,6 +4,7 @@ import ActiveFilters from "./components/layout/ActiveFilters";
 import Hero from "./components/layout/Hero";
 import Chapter from "./components/layout/Chapter";
 import TabBar from "./components/layout/TabBar";
+import ProfileLinks from "./components/layout/ProfileLinks";
 import Exhibit from "./components/Exhibit";
 import TotalLossByYearLine from "./components/charts/TotalLossByYearLine";
 import AttackVectorBarH from "./components/charts/AttackVectorBarH";
@@ -52,7 +53,12 @@ function App() {
         active={tab}
         onChange={selectTab}
         onHome={() => selectTab("overview")}
-        actions={<FilterDock />}
+        actions={
+          <>
+            <ProfileLinks className="profile-links--bar" />
+            <FilterDock />
+          </>
+        }
       />
       <ActiveFilters />
       <main className="page">
@@ -141,8 +147,11 @@ function App() {
         </div>
 
         <footer className="report-footer">
-          Source: Kaggle — Cyber Attacks Financial &amp; Market Impact Dataset. Static data,
-          processed once.
+          <span>
+            Built by Diogo Oike Kanefuku. Source: Kaggle — Cyber Attacks Financial &amp; Market
+            Impact Dataset. Static data, processed once.
+          </span>
+          <ProfileLinks className="profile-links--footer" showLabels />
         </footer>
       </main>
     </div>
