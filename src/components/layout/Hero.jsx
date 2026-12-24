@@ -93,9 +93,9 @@ export default function Hero({ fdf }) {
   }
 
   function pick(name) {
-    if (countries.length === 0) setCountries([name]);
-    else if (!countries.includes(name)) setCountries([...countries, name]);
-    else if (countries.length > 1) {
+    if (!countries.includes(name)) setCountries([...countries, name]);
+    else {
+      // Removing the last one goes back to every country.
       setCountries(countries.filter((c) => c !== name));
       if (selected === name) setSelected(null);
       return;
