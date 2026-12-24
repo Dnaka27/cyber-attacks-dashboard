@@ -1,13 +1,11 @@
 import OptionList from "../OptionList";
 import YearRangeSlider from "../YearRangeSlider";
-import { useFilters } from "../../context/FilterContext";
+import { useFilters, DEFAULT_YEAR_RANGE } from "../../context/FilterContext";
 import {
   ALL_ATTACK_VECTORS,
   ALL_SECTORS,
   ALL_QUALITY_GRADES,
   ALL_COUNTRIES,
-  YEAR_MIN,
-  YEAR_MAX,
 } from "../../lib/useFilteredData";
 import { summarizeSelection } from "../../lib/format";
 
@@ -43,7 +41,12 @@ export default function FilterBar() {
   return (
     <div className="filter-bar">
       <Section label="Period" value={`${yearRange[0]} – ${yearRange[1]}`} defaultOpen>
-        <YearRangeSlider min={YEAR_MIN} max={YEAR_MAX} value={yearRange} onChange={setYearRange} />
+        <YearRangeSlider
+          min={DEFAULT_YEAR_RANGE[0]}
+          max={DEFAULT_YEAR_RANGE[1]}
+          value={yearRange}
+          onChange={setYearRange}
+        />
       </Section>
 
       <Section

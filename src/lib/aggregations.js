@@ -1,6 +1,6 @@
 /** Pure aggregation functions, equivalent to the pandas groupby/agg used in the original app. */
 
-export function notNull(values) {
+function notNull(values) {
   return values.filter((v) => v !== null && v !== undefined);
 }
 
@@ -45,8 +45,4 @@ export function valueCounts(rows, keyFn) {
 
 export function sortDesc(rows, valueFn) {
   return rows.slice().sort((a, b) => valueFn(b) - valueFn(a));
-}
-
-export function sortAsc(rows, valueFn) {
-  return rows.slice().sort((a, b) => valueFn(a) - valueFn(b));
 }

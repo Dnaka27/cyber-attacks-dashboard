@@ -4,10 +4,6 @@ export default function YearRangeSlider({ min, max, value, onChange }) {
 
   return (
     <div className="year-filter">
-      <span className="year-filter-label">Period</span>
-      <span className="year-filter-value">
-        {lo} — {hi}
-      </span>
       <div className="year-range-track-wrap">
         <div className="year-range-track" />
         <div

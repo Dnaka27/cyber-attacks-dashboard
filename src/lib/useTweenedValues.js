@@ -7,7 +7,7 @@ export function prefersReducedMotion() {
   );
 }
 
-export function easeOutCubic(t) {
+function easeOutCubic(t) {
   return 1 - Math.pow(1 - t, 3);
 }
 

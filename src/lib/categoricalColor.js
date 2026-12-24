@@ -1,5 +1,5 @@
 /**
- * Fixed colors by category identity (not by position/rank after filtering),
+ * Fixed attack vector colors by category identity (not by position/rank after filtering),
  * validated against CVD and contrast on the report's dark surface (#121832)
  * via the dataviz skill's validate_palette.js. See lib/palette.js for the base PALETTE.
  */
