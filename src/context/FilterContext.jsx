@@ -1,8 +1,6 @@
 import { createContext, useContext, useState } from "react";
 import rawData from "../data/data.json";
 
-export const DEFAULT_COUNTRIES = ["Brazil", "United States", "United Kingdom"];
-
 const years = rawData.map((r) => r.year);
 export const DEFAULT_YEAR_RANGE = [Math.min(...years), Math.max(...years)];
 
@@ -14,7 +12,7 @@ export function FilterProvider({ children }) {
   const [qualityGrades, setQualityGrades] = useState([]);
   const [publicOnly, setPublicOnly] = useState(false);
   const [yearRange, setYearRange] = useState(DEFAULT_YEAR_RANGE);
-  const [countries, setCountries] = useState(DEFAULT_COUNTRIES);
+  const [countries, setCountries] = useState([]);
 
   function reset() {
     setAttackVectors([]);
@@ -22,7 +20,7 @@ export function FilterProvider({ children }) {
     setQualityGrades([]);
     setPublicOnly(false);
     setYearRange(DEFAULT_YEAR_RANGE);
-    setCountries(DEFAULT_COUNTRIES);
+    setCountries([]);
   }
 
   const value = {

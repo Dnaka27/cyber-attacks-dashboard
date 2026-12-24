@@ -1,6 +1,5 @@
-import { useFilters, DEFAULT_COUNTRIES, DEFAULT_YEAR_RANGE } from "../context/FilterContext";
+import { useFilters, DEFAULT_YEAR_RANGE } from "../context/FilterContext";
 
-const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
 const names = (list, noun) => (list.length <= 2 ? list.join(", ") : `${list.length} ${noun}`);
 
 /** Filters that differ from their defaults, as [{ key, label, clear }] for chips and the trigger badge. */
@@ -16,11 +15,11 @@ export function useActiveFilters() {
       clear: () => f.setYearRange(DEFAULT_YEAR_RANGE),
     });
   }
-  if (!sameSet(f.countries, DEFAULT_COUNTRIES)) {
+  if (f.countries.length) {
     items.push({
       key: "countries",
-      label: f.countries.length === 0 ? "All countries" : names(f.countries, "countries"),
-      clear: () => f.setCountries(DEFAULT_COUNTRIES),
+      label: names(f.countries, "countries"),
+      clear: () => f.setCountries([]),
     });
   }
   if (f.attackVectors.length) {
