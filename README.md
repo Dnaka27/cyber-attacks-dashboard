@@ -2,6 +2,8 @@
 
 Interactive web dashboard for the [Kaggle Cyber Attacks dataset](https://www.kaggle.com/datasets/aryanmdev/cyber-attacks-financial-and-market-impact/data).
 
+[Live demo](https://cyber-attacks-dashboard.vercel.app)
+
 ---
 
 ## Technologies
@@ -18,9 +20,10 @@ Visualizes financial and market impact data from cyber attacks as a tabbed repor
 
 | Tab | Content |
 |---|---|
+| Overview | 3D globe, KPIs, top countries |
 | Panorama | Financial loss over time, attack vector ranking |
-| Financial Impact | Loss composition, median loss by sector |
-| Market Impact | Abnormal stock return by vector, price recovery time |
+| Financial | Loss composition, median loss by sector |
+| Market | Abnormal stock return by vector, price recovery time |
 | Docket | Raw filtered incident data, CSV export |
 
 Data is 100% static: the dataset is pre-processed once (from the original pandas pipeline) into `src/data/data.json`, and all filtering/aggregation runs client-side. No backend, no database.
@@ -48,5 +51,6 @@ This project is licensed under the MIT License.
 
 ## Contact
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-78d?style=for-the-badge&logo=linkedin&logoColor=0A0AAF)](https://www.linkedin.com/in/diogo-oike-kanefuku-23639b223/) 
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-78d?style=for-the-badge&logo=linkedin&logoColor=0A0AAF)](https://www.linkedin.com/in/diogo-oike-kanefuku/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-2dd4bf?style=for-the-badge)](https://www.diogooike.com/)
 [![E-mail](https://img.shields.io/badge/-Email-e9a?style=for-the-badge&logo=gmail&logoColor=E94D5F)](mailto:diogooikejapan@gmail.com)

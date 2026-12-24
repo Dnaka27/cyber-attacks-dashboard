@@ -152,6 +152,9 @@ button {
   position: sticky;
   top: 0;
   z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 24px;
   height: var(--tabs-h);
   padding: 0 var(--gutter);
   background: rgba(10, 14, 31, 0.72);
@@ -161,6 +164,8 @@ button {
 }
 
 .tabbar-list {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   gap: 4px;
   height: 100%;
@@ -215,8 +220,6 @@ button {
 .tab-panel:has(> .hero) {
   padding-top: 0;
 }
-
-/* ── Filters ────────────────────────────────────────── */
 
 /* ── Filter drawer ─────────────────── */
 
@@ -306,12 +309,6 @@ button {
 }
 
 
-.tabbar {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
 .tabbar-brand {
   flex: none;
   padding: 0;
@@ -324,13 +321,54 @@ button {
   color: var(--ink);
 }
 
-.tabbar-list {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
 .tabbar-actions {
   flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color var(--dur-1) ease, background var(--dur-1) ease;
+}
+
+.profile-links a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.profile-links--footer {
+  display: none;
+}
+
+@media (max-width: 799px) {
+  .profile-links--bar {
+    display: none;
+  }
+
+  .profile-links--footer {
+    display: flex;
+    gap: 16px;
+  }
+
+  .profile-links--footer a {
+    min-height: 40px;
+  }
 }
 
 .filters-trigger {
@@ -586,19 +624,6 @@ button {
   padding-bottom: 14px;
 }
 
-.filter-section-body .year-filter {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-.filter-section-body .year-filter-label,
-.filter-section-body .year-filter-value {
-  display: none;
-}
-
 .option-search {
   width: 100%;
   margin-bottom: 8px;
@@ -639,35 +664,8 @@ button {
 
 /* year range */
 
-.year-filter {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  column-gap: 10px;
-  width: 190px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 6px 12px;
-}
-
-.year-filter-label {
-  font-family: var(--font-label);
-  font-size: 0.6rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.year-filter-value {
-  font-family: var(--font-label);
-  font-weight: 600;
-  font-size: 0.78rem;
-}
-
 .year-range-track-wrap {
   position: relative;
-  grid-column: 1 / -1;
   height: 24px;
   display: flex;
   align-items: center;
@@ -1469,6 +1467,9 @@ button {
 /* ── Footer ─────────────────────────────────────────────── */
 
 .report-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
   font-family: var(--font-label);

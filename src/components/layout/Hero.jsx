@@ -105,7 +105,7 @@ export default function Hero({ fdf }) {
   }
 
   return (
-    <section className="hero" id="top">
+    <section className="hero">
       <div className="hero-copy">
         <p className="hero-eyebrow">Financial &amp; market impact dataset</p>
         <h1 className="hero-title">
